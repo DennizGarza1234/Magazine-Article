@@ -1,0 +1,299 @@
+/* ==========================================================
+   Modern Editorial Magazine Stylesheet
+   Semantic CSS • Fluid Typography • Accessible Scaling
+========================================================== */
+
+/* ----------------------------------------------------------
+   Design Tokens
+---------------------------------------------------------- */
+:root {
+  /* Font Families */
+  --font-body: system-ui, -apple-system, BlinkMacSystemFont,
+               "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+  --font-heading: Georgia, "Times New Roman", serif;
+
+  /* Fluid Typography Scale
+     Formula:
+     clamp(min, preferred(rem + vw), max)
+  */
+
+  --size-step--1: clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem);
+  --size-step-0: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --size-step-1: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --size-step-2: clamp(1.55rem, 1.3rem + 1vw, 2rem);
+  --size-step-3: clamp(2rem, 1.65rem + 1.8vw, 2.8rem);
+  --size-step-4: clamp(2.6rem, 2rem + 2.8vw, 4rem);
+  --size-step-5: clamp(3.4rem, 2.6rem + 4vw, 5.5rem);
+
+  /* Spacing Scale */
+  --space-2xs: .25rem;
+  --space-xs: .5rem;
+  --space-s: .75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 5rem;
+
+  /* Colors */
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-text: #222;
+  --color-muted: #666;
+  --color-accent: #005fcc;
+  --color-border: #ddd;
+
+  /* Reading Measure */
+  --measure: 70ch;
+
+  /* Rhythm */
+  --leading: 1.65;
+}
+
+/* ----------------------------------------------------------
+   Base
+---------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--size-step-0);
+  line-height: var(--leading);
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+/* ----------------------------------------------------------
+   Layout
+---------------------------------------------------------- */
+
+main {
+  padding: clamp(1rem, 2vw, 3rem);
+}
+
+article {
+  max-width: var(--measure); /* ~70 characters */
+  margin-inline: auto;
+  background: var(--color-surface);
+}
+
+/* ----------------------------------------------------------
+   Category Label
+---------------------------------------------------------- */
+
+.article-category {
+  font-size: var(--size-step--1);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  color: var(--color-accent);
+  margin-block-end: var(--space-s);
+
+  -webkit-text-box-trim: both;
+  text-box-trim: both;
+  text-box-edge: cap alphabetic;
+}
+
+/* Future shorthand */
+@supports (text-box: trim-both cap alphabetic) {
+  .article-category {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+/* ----------------------------------------------------------
+   Headings
+---------------------------------------------------------- */
+
+h1,
+.article-title {
+  font-family: var(--font-heading);
+  font-size: var(--size-step-5);
+  line-height: 1.05;
+  font-weight: 700;
+  margin-block: 0 var(--space-m);
+
+  -webkit-text-box-trim: both;
+  text-box-trim: both;
+  text-box-edge: cap alphabetic;
+}
+
+@supports (text-box: trim-both cap alphabetic) {
+  h1,
+  .article-title {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: var(--size-step-3);
+  line-height: 1.15;
+  margin-block: var(--space-2xl) var(--space-m);
+}
+
+h3 {
+  font-family: var(--font-heading);
+  font-size: var(--size-step-2);
+  line-height: 1.2;
+  margin-block: var(--space-xl) var(--space-s);
+}
+
+h4 {
+  font-size: var(--size-step-1);
+  margin-block: var(--space-l) var(--space-xs);
+}
+
+/* ----------------------------------------------------------
+   Intro / Standfirst
+---------------------------------------------------------- */
+
+.lead,
+.standfirst {
+  font-size: var(--size-step-1);
+  color: var(--color-muted);
+  margin-block-end: var(--space-xl);
+}
+
+/* ----------------------------------------------------------
+   Body Copy
+---------------------------------------------------------- */
+
+p {
+  font-size: var(--size-step-0);
+  margin-block: 0 1.2em;
+}
+
+small {
+  font-size: var(--size-step--1);
+}
+
+figcaption {
+  font-size: var(--size-step--1);
+  color: var(--color-muted);
+}
+
+/* ----------------------------------------------------------
+   Drop Cap
+---------------------------------------------------------- */
+
+.article-content > p:first-of-type::first-letter {
+  float: left;
+  font-family: var(--font-heading);
+  font-size: var(--size-step-5);
+  line-height: .8;
+  margin-right: .12em;
+  font-weight: 700;
+
+  -webkit-text-box-trim: both;
+  text-box-trim: both;
+  text-box-edge: cap alphabetic;
+}
+
+@supports (text-box: trim-both cap alphabetic) {
+  .article-content > p:first-of-type::first-letter {
+    text-box: trim-both cap alphabetic;
+  }
+}
+
+/* ----------------------------------------------------------
+   Lists
+---------------------------------------------------------- */
+
+ul,
+ol {
+  padding-inline-start: 1.4em;
+  margin-block: var(--space-l);
+}
+
+li {
+  font-size: var(--size-step-0);
+  margin-block: .35em;
+}
+
+/* ----------------------------------------------------------
+   Links
+---------------------------------------------------------- */
+
+a {
+  color: var(--color-accent);
+  text-decoration-thickness: .08em;
+  text-underline-offset: .15em;
+}
+
+a:hover,
+a:focus-visible {
+  text-decoration-thickness: .14em;
+}
+
+/* ----------------------------------------------------------
+   Blockquotes
+---------------------------------------------------------- */
+
+blockquote {
+  margin-inline: 0;
+  margin-block: var(--space-2xl);
+  padding-inline-start: 1.25rem;
+  border-inline-start: 4px solid var(--color-accent);
+
+  font-size: var(--size-step-1);
+  font-style: italic;
+}
+
+blockquote cite {
+  display: block;
+  margin-top: .75rem;
+  font-size: clamp(1.35rem, 1.15rem + 0.7vw, 1.8rem);  
+  font-style: normal;
+}
+
+/* ----------------------------------------------------------
+   Images
+---------------------------------------------------------- */
+
+img,
+picture {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+figure {
+  margin: var(--space-2xl) 0;
+}
+
+/* ----------------------------------------------------------
+   Metadata
+---------------------------------------------------------- */
+
+time,
+.byline,
+.author {
+  font-size: var(--size-step--1);
+  color: var(--color-muted);
+}
+
+/* ----------------------------------------------------------
+   Horizontal Rule
+---------------------------------------------------------- */
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  margin-block: var(--space-2xl);
+}
+
+/* ----------------------------------------------------------
+   Selection
+---------------------------------------------------------- */
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 25%, white);
+}
