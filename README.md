@@ -1,4 +1,3 @@
-````markdown
 # Fluid Typography Magazine Editorial
 
 ## Project Overview
@@ -119,5 +118,3 @@ The generated code was then manually reviewed to ensure it met the assignment re
 ## Author
 
 Denniz Garza
-
-````
